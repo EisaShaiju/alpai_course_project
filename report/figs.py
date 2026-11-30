@@ -20,8 +20,9 @@ THR = D["thresholds"]["forget_train_top1_max"]
 def save(fig, name):
     fig.tight_layout()
     fig.savefig(f"figs/{name}.png", dpi=200, bbox_inches="tight")
+    fig.savefig(f"figs/{name}.pdf", bbox_inches="tight")
     plt.close(fig)
-    print("wrote figs/" + name + ".png")
+    print("wrote figs/" + name + ".{png,pdf}")
 
 
 # ---- 1. main comparison -------------------------------------------------

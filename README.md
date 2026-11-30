@@ -29,9 +29,12 @@ Full write-up, including the privacy evaluation and ablations:
 | `03_final_full_pipeline.ipynb` | **The project.** Self-contained: leak-free split, Expert, Shadow oracle, both students, ablations, post-hoc unlearning, privacy attacks, efficiency, figures, report pack. |
 | `02_shadow_selective_unlearning.ipynb` | Earlier notebook covering the main pipeline only. Superseded by `03`. |
 | `01_expert_kd_leakfree.ipynb` | Leak-free split + Expert audit + a ResNet-18 student. Historical. |
-| `report/make_report.py`, `report/figs.py` | Build the PDF and its figures from `report/results.json`. |
+| `paper/main.tex`, `paper/refs.bib` | LaTeX source of the report. `pdflatex` → `bibtex` → `pdflatex` ×2. |
+| `paper/fig1-5.pdf` | Figures, copied from `report/figs/`. |
+| `report/figs.py` | Regenerates the figures from `report/results.json`. |
 | `report/results.json` | Every measured number quoted in the report. |
-| `ALPAI_Group1_Selective_KD_Unlearning.pdf` | Submitted report. |
+| `report/make_report.py` | Earlier ReportLab draft of the report. Superseded by `paper/`. |
+| `ALPAI_Group1_Selective_KD_Unlearning.pdf` | Submitted report (same file as `paper/main.pdf`). |
 
 ## Reproducing
 
@@ -50,7 +53,17 @@ Everything is configured in section 2:
 Each stage appends to `report_pack.json` as it finishes, so a session that dies still leaves every
 completed stage on disk. Outputs: `report_pack.json`, `report_tables.md`, `figs.zip`.
 
-Then locally: `cd report && python figs.py && python make_report.py`.
+Then locally, to rebuild the report from those results:
+
+```
+cd report && python figs.py                     # writes figs/*.pdf
+cp figs/main.pdf     ../paper/fig1.pdf
+cp figs/curves.pdf   ../paper/fig2.pdf
+cp figs/ablations.pdf ../paper/fig3.pdf
+cp figs/posthoc.pdf  ../paper/fig4.pdf
+cp figs/privacy.pdf  ../paper/fig5.pdf
+cd ../paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
 
 ## Method, in one block
 
