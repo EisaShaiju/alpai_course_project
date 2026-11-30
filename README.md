@@ -16,7 +16,7 @@ identities — in a single distillation pass, without the student ever seeing th
 | **MobileNetV2 — selective KD (ours)** | **2.9M** | **13.43%** | **0.00%** | **0.591** |
 
 Compression alone is *not* unlearning: the plain-KD student inherits the Expert's memorisation.
-Selective KD drives it to exactly 0% at no cost in retain accuracy, 8.57× smaller and 3.25× faster on
+Selective KD drives it to exactly 0% at no cost in retain accuracy, 8.56× smaller and 3.25× faster on
 CPU. A deployed model can be made to forget post-hoc in **20 seconds** of GPU time.
 
 Full write-up, including the privacy evaluation and ablations:
@@ -29,12 +29,7 @@ Full write-up, including the privacy evaluation and ablations:
 | `03_final_full_pipeline.ipynb` | **The project.** Self-contained: leak-free split, Expert, Shadow oracle, both students, ablations, post-hoc unlearning, privacy attacks, efficiency, figures, report pack. |
 | `02_shadow_selective_unlearning.ipynb` | Earlier notebook covering the main pipeline only. Superseded by `03`. |
 | `01_expert_kd_leakfree.ipynb` | Leak-free split + Expert audit + a ResNet-18 student. Historical. |
-| `paper/main.tex`, `paper/refs.bib` | LaTeX source of the report. `pdflatex` → `bibtex` → `pdflatex` ×2. |
-| `paper/fig1-5.pdf` | Figures, copied from `report/figs/`. |
-| `report/figs.py` | Regenerates the figures from `report/results.json`. |
-| `report/results.json` | Every measured number quoted in the report. |
-| `report/make_report.py` | Earlier ReportLab draft of the report. Superseded by `paper/`. |
-| `ALPAI_Group1_Selective_KD_Unlearning.pdf` | Submitted report (same file as `paper/main.pdf`). |
+| `ALPAI_Group1_Selective_KD_Unlearning.pdf` | **The report.** Method, results, ablations, privacy evaluation, limitations. |
 
 ## Reproducing
 
@@ -51,19 +46,9 @@ Everything is configured in section 2:
   continues instead of restarting.
 
 Each stage appends to `report_pack.json` as it finishes, so a session that dies still leaves every
-completed stage on disk. Outputs: `report_pack.json`, `report_tables.md`, `figs.zip`.
-
-Then locally, to rebuild the report from those results:
-
-```
-cd report && python figs.py                     # writes figs/*.pdf
-cp figs/main.pdf     ../paper/fig1.pdf
-cp figs/curves.pdf   ../paper/fig2.pdf
-cp figs/ablations.pdf ../paper/fig3.pdf
-cp figs/posthoc.pdf  ../paper/fig4.pdf
-cp figs/privacy.pdf  ../paper/fig5.pdf
-cd ../paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
-```
+completed stage on disk. Outputs land in `/kaggle/working`: `report_pack.json` holds every measured number plus the full
+training histories and probe traces, `report_tables.md` the same numbers as markdown tables, and
+`figs.zip` the figures.
 
 ## Method, in one block
 
@@ -85,11 +70,10 @@ the student matches its target.
 Hardware was data-loading-bound (~159 s/epoch) and the deadline allowed ~3 h of compute, so all models
 were trained for 5 epochs (ablations 1). **Nothing is trained to convergence** and absolute accuracies
 are well below this pipeline's potential — the Expert reached 60.4% test top-1 at 12 epochs in the
-mid-term review. All comparisons are budget-matched, so the relative conclusions hold. See §4 and §7
-of the report.
+mid-term review. All comparisons are budget-matched, so the relative conclusions hold. See the Experimental Setup and Limitations sections of the report.
 
 ## AI usage
 
 Anthropic Claude (via Claude Code) was used to write and debug the codebase and to help draft the
 report from measured output. All experimental design decisions and success thresholds were set by the
-authors before results were seen; every number is a measured output of this code. See §9 of the report.
+authors before results were seen; every number is a measured output of this code. See the Declaration on the Use of AI in the report.
